@@ -1,0 +1,14 @@
+tn\sesame\driveeasy\client\repository\ClientRepository.class
+tn\sesame\driveeasy\client\controller\ClientController.class
+tn\sesame\driveeasy\client\exception\ConflictException.class
+tn\sesame\driveeasy\client\ClientApplication.class
+tn\sesame\driveeasy\client\service\ClientService.class
+tn\sesame\driveeasy\client\dto\CategorieUpdateRequest.class
+tn\sesame\driveeasy\client\dto\EligibiliteResponse.class
+tn\sesame\driveeasy\client\exception\BadRequestException.class
+tn\sesame\driveeasy\client\exception\GlobalExceptionHandler.class
+tn\sesame\driveeasy\client\model\Client.class
+tn\sesame\driveeasy\client\dto\ClientRequest.class
+tn\sesame\driveeasy\client\config\DataInitializer.class
+tn\sesame\driveeasy\client\exception\ResourceNotFoundException.class
+tn\sesame\driveeasy\client\model\CategorieClient.class

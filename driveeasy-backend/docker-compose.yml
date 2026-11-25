@@ -1,0 +1,89 @@
+services:
+  # Monitoring distribué avec Zipkin
+  zipkin:
+    image: openzipkin/zipkin:latest
+    container_name: driveeasy-zipkin
+    ports:
+      - "9411:9411"
+    environment:
+      - STORAGE_TYPE=mem
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "9411"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  # Eureka Service Registry
+  eureka:
+    build:
+      context: ./service-registry
+    container_name: driveeasy-eureka
+    ports:
+      - "8761:8761"
+    environment:
+      - eureka.client.register-with-eureka=false
+      - eureka.client.fetch-registry=false
+    depends_on:
+      - zipkin
+  # Config Server
+  config-server:
+    build:
+      context: ./config-server
+    container_name: driveeasy-config
+    ports:
+      - "8888:8888"
+    environment:
+      - SPRING_PROFILES_ACTIVE=native
+    depends_on:
+      - eureka
+  # Client Service
+  client-service:
+    build:
+      context: ./client-service
+    container_name: driveeasy-client
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+    depends_on:
+      - eureka
+      - config-server
+  # Vehicule Service
+  vehicule-service:
+    build:
+      context: ./vehicule-service
+    container_name: driveeasy-vehicule
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+    depends_on:
+      - eureka
+      - config-server
+  # Location Service
+  location-service:
+    build:
+      context: ./location-service
+    container_name: driveeasy-location
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+    depends_on:
+      - eureka
+      - config-server
+  # API Gateway
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: driveeasy-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_CONFIG_IMPORT=optional:configserver:http://config-server:8888
+    depends_on:
+      - eureka
+      - config-server
+      - client-service
+      - vehicule-service
+      - location-service

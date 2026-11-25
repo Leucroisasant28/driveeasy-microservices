@@ -1,0 +1,14 @@
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\ClientApplication.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\config\DataInitializer.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\controller\ClientController.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\dto\CategorieUpdateRequest.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\dto\ClientRequest.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\dto\EligibiliteResponse.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\exception\BadRequestException.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\exception\ConflictException.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\exception\GlobalExceptionHandler.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\exception\ResourceNotFoundException.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\model\CategorieClient.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\model\Client.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\repository\ClientRepository.java
+C:\Users\moham\Desktop\ds j2ee\driveeasy-backend\client-service\src\main\java\tn\sesame\driveeasy\client\service\ClientService.java
